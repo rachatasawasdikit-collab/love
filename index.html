@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เป็นแฟนกันนะ?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #ffe6e6; /* พื้นหลังสีชมพู */
+            font-family: 'Prompt', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden; /* ห้ามมีแถบเลื่อน */
+            text-align: center;
+            padding: 10px;
+        }
+
+        h1 {
+            color: #ff4d4d;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .gif-container img {
+            width: 250px;
+            max-width: 80%;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            width: 100%;
+            height: 60px; /* จองพื้นที่ไว้กันปุ่มกระโดดทับกัน */
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-family: 'Prompt', sans-serif;
+            font-weight: 600;
+        }
+
+        #yesBtn {
+            background-color: #ff4d4d;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #e60000;
+        }
+
+        #noBtn {
+            background-color: #ffffff;
+            color: #ff4d4d;
+            border: 2px solid #ff4d4d;
+            position: relative; /* เริ่มต้นอยู่กับที่ */
+        }
+        
+        /* ปุ่ม LINE ที่จะโผล่มาตอนท้าย */
+        .line-btn {
+            background-color: #06c755 !important;
+            color: white !important;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(6, 199, 85, 0.4);
+            animation: popIn 0.5s ease;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="content">
+        <div class="gif-container">
+            <img id="mainGif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcDdtZ2JiZDR0a3lvMWF4OG8yc3p6Ymdvd3g2a2n5cWw0NWlnbzVlLCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute Bear">
+        </div>
+
+        <h1 id="questionText">เป็นแฟนกับเรานะ? ❤️</h1>
+
+        <div class="btn-container" id="btnContainer">
+            <button id="yesBtn" onclick="acceptLove()">ตกลง</button>
+            <button id="noBtn" onmouseover="moveButton()" ontouchstart="moveButton()">ไม่เอา</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const questionText = document.getElementById('questionText');
+        const mainGif = document.getElementById('mainGif');
+        const btnContainer = document.getElementById('btnContainer');
+
+        // ฟังก์ชันปุ่มหนี
+        function moveButton() {
+            // หาขนาดหน้าจอ
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+
+            // หาขนาดปุ่ม
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+
+            // คำนวณขอบเขตที่ปุ่มจะไปได้ (กันหลุดจอ)
+            const maxWidth = windowWidth - btnWidth - 40; 
+            const maxHeight = windowHeight - btnHeight - 40;
+
+            // สุ่มตำแหน่ง
+            const randomX = Math.floor(Math.random() * maxWidth);
+            const randomY = Math.floor(Math.random() * maxHeight);
+
+            // สั่งให้ปุ่มย้ายไปตำแหน่งนั้น (เปลี่ยนเป็น absolute เพื่อให้ลอยอิสระ)
+            noBtn.style.position = 'fixed'; // ใช้ fixed เพื่อให้อิงกับหน้าจอ
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // ฟังก์ชันเมื่อกดตกลง
+        function acceptLove() {
+            // 1. เปลี่ยนข้อความ
+            questionText.innerHTML = "เย้! รักที่สุดเลย! <br>กดปุ่มสีเขียวบอกเค้าด้วยนะ 👇";
+            
+            // 2. เปลี่ยนรูปเป็นรูปกอดกัน/ดีใจ
+            mainGif.src = "https://media.giphy.com/media/T86i6yDyOYz7J6dPhf/giphy.gif"; 
+
+            // 3. เตรียมข้อความที่จะส่งไลน์
+            // คุณแก้คำพูดในเครื่องหมายคำพูดด้านล่างนี้ได้เลย
+            let message = "เค้าตกลงเป็นแฟนเธอแล้วนะ ❤️ รักนะจุ๊บๆ"; 
+            
+            // สร้างลิงก์สำหรับส่งไลน์
+            let lineUrl = "https://line.me/R/msg/text/?" + encodeURIComponent(message);
+
+            // 4. ลบปุ่มเดิมออก แล้วใส่ปุ่มไลน์เข้าไปแทน
+            btnContainer.innerHTML = `
+                <a href="${lineUrl}" class="line-btn">
+                    💬 กดส่งไลน์บอกเค้าเลย
+                </a>
+            `;
+        }
+    </script>
+</body>
+</html>
